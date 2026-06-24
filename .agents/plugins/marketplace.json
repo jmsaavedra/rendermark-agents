@@ -1,0 +1,20 @@
+{
+  "name": "rendermark-agents",
+  "interface": {
+    "displayName": "RenderMark Agents"
+  },
+  "plugins": [
+    {
+      "name": "rendermark",
+      "source": {
+        "source": "local",
+        "path": "./plugins/rendermark"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

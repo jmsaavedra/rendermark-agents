@@ -1,0 +1,42 @@
+{
+  "name": "rendermark",
+  "version": "0.1.0",
+  "description": "Render, export, publish, and share Markdown documents with RenderMark.",
+  "author": {
+    "name": "RenderMark",
+    "url": "https://rendermark.app"
+  },
+  "homepage": "https://rendermark.app",
+  "repository": "https://github.com/jmsaavedra/rendermark-agents",
+  "license": "MIT",
+  "keywords": [
+    "markdown",
+    "pdf",
+    "docx",
+    "mcp",
+    "codex",
+    "claude"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "RenderMark",
+    "shortDescription": "Export, publish, and share Markdown documents.",
+    "longDescription": "RenderMark gives Codex a reusable workflow for converting Markdown files into PDFs, DOCX files, HTML, images, Google Docs, and hosted share links.",
+    "developerName": "RenderMark",
+    "category": "Productivity",
+    "capabilities": [
+      "Markdown export",
+      "Document publishing",
+      "MCP setup"
+    ],
+    "websiteURL": "https://rendermark.app",
+    "privacyPolicyURL": "https://rendermark.app/privacy",
+    "termsOfServiceURL": "https://rendermark.app/terms",
+    "brandColor": "#111827",
+    "defaultPrompt": [
+      "Export this Markdown file to PDF with RenderMark.",
+      "Publish this README as a RenderMark share link.",
+      "Set up RenderMark MCP for this agent."
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+interface:
+  display_name: "RenderMark"
+  short_description: "Publish and export Markdown documents"
+  default_prompt: "Use $rendermark to publish this Markdown file as a share link or export it to PDF."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "rendermark"
+      description: "RenderMark MCP server for Markdown export and publishing"
+      transport: "stdio"
+
+policy:
+  allow_implicit_invocation: true
