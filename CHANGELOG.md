@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Clarify the recommended installation path for Codex, ChatGPT, Claude, Cursor, and generic MCP clients.
+- Separate hosted document workflows from local file export capabilities.
+- Align the Agent Skill and plugin metadata with the tools available through the hosted MCP connection.
+
 ## 0.1.1
 
 - Add hosted RenderMark remote MCP setup for ChatGPT, Codex, and Claude.

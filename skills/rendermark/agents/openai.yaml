@@ -1,13 +1,13 @@
 interface:
   display_name: "RenderMark"
-  short_description: "Publish and export Markdown documents"
-  default_prompt: "Use $rendermark to publish this Markdown file as a share link or export it to PDF."
+  short_description: "Render, publish, and manage Markdown documents"
+  default_prompt: "Use $rendermark to validate this Markdown, publish it, and return the share link."
 
 dependencies:
   tools:
     - type: "mcp"
       value: "rendermark"
-      description: "RenderMark remote MCP server for Markdown export and publishing"
+      description: "RenderMark remote MCP server for hosted rendering, publishing, and document management"
       transport: "streamable_http"
       url: "https://mcp.rendermark.app/mcp"
 

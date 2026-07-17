@@ -1,7 +1,7 @@
 {
   "name": "rendermark",
-  "version": "0.1.1",
-  "description": "Render, export, publish, and share Markdown documents with RenderMark.",
+  "version": "0.1.2",
+  "description": "Render, validate, publish, and manage Markdown documents with RenderMark.",
   "author": {
     "name": "RenderMark",
     "url": "https://rendermark.app"
@@ -21,23 +21,23 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "RenderMark",
-    "shortDescription": "Export, publish, and share Markdown documents.",
-    "longDescription": "RenderMark gives Codex a reusable workflow for converting Markdown files into PDFs, DOCX files, HTML, images, Google Docs, and hosted share links.",
+    "shortDescription": "Publish and manage hosted Markdown documents.",
+    "longDescription": "RenderMark gives Codex and ChatGPT a reusable workflow and hosted MCP connection for rendering, validating, publishing, sharing, syncing, and managing Markdown documents.",
     "developerName": "RenderMark",
     "category": "Productivity",
     "capabilities": [
-      "Markdown export",
+      "Markdown rendering and validation",
       "Document publishing",
-      "MCP setup"
+      "Document sharing and management"
     ],
     "websiteURL": "https://rendermark.app",
     "privacyPolicyURL": "https://rendermark.app/privacy",
     "termsOfServiceURL": "https://rendermark.app/terms",
     "brandColor": "#111827",
     "defaultPrompt": [
-      "Export this Markdown file to PDF with RenderMark.",
       "Publish this README as a RenderMark share link.",
-      "Set up RenderMark MCP for this agent."
+      "Validate this Markdown before publishing it.",
+      "List my RenderMark documents."
     ]
   }
 }

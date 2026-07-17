@@ -1,53 +1,32 @@
-# RenderMark Agent Setup
+# RenderMark Setup Reference
 
-## Local MCP Server
+Use hosted MCP for hosted pages and document management. Use local MCP for PDF, DOCX, HTML file, image, batch, diff, or Google Docs output. The CLI is a fallback for PDF/DOCX/HTML export and hosted publishing only.
 
-Claude Code:
-
-```bash
-claude mcp add --transport stdio --scope user rendermark -- npx -y @rendermark/mcp-server@latest
-```
-
-With an API key:
-
-```bash
-claude mcp add --env=RENDERMARK_API_KEY=rm_live_xxx --transport stdio --scope user rendermark -- npx -y @rendermark/mcp-server@latest
-```
-
-Claude Desktop / Cursor JSON:
-
-```json
-{
-  "mcpServers": {
-    "rendermark": {
-      "command": "npx",
-      "args": ["-y", "@rendermark/mcp-server@latest"],
-      "env": {
-        "RENDERMARK_API_KEY": "rm_live_xxx"
-      }
-    }
-  }
-}
-```
-
-## Remote MCP Endpoint
-
-For clients that support remote MCP over Streamable HTTP, use:
+## Hosted MCP
 
 ```text
 https://mcp.rendermark.app/mcp
 ```
 
-The endpoint supports OAuth metadata and RenderMark API keys. Keep API keys out of repository files.
+OAuth scope: `mcp:tools`
 
-Codex CLI:
+### Codex And ChatGPT Desktop Plugin
+
+```bash
+codex plugin marketplace add jmsaavedra/rendermark-agents
+```
+
+Open `/plugins`, select **RenderMark Agents**, install **RenderMark**, complete OAuth, and start a new task.
+
+### Codex Direct MCP
 
 ```bash
 codex mcp add rendermark --url https://mcp.rendermark.app/mcp
 codex mcp login rendermark --scopes mcp:tools
+codex mcp list
 ```
 
-Codex CLI with an API key:
+With an API key:
 
 ```bash
 read -s RENDERMARK_API_KEY
@@ -55,36 +34,30 @@ export RENDERMARK_API_KEY
 codex mcp add rendermark --url https://mcp.rendermark.app/mcp --bearer-token-env-var RENDERMARK_API_KEY
 ```
 
-ChatGPT desktop / Codex IDE:
+### ChatGPT Web
 
-```text
-Name: RenderMark
-Transport: Streamable HTTP
-URL: https://mcp.rendermark.app/mcp
-```
+ChatGPT web does not use local Codex MCP configuration. Use the RenderMark plugin in Work mode. For development, enable Developer mode, create a plugin app, and use the hosted MCP URL with OAuth.
 
-ChatGPT web custom MCP app:
+### Claude Custom Connector
 
-```text
-Name: RenderMark
-URL: https://mcp.rendermark.app/mcp
-OAuth scope: mcp:tools
-```
-
-Claude custom connector:
+In **Settings > Connectors**, add a custom connector:
 
 ```text
 Name: RenderMark
 URL: https://mcp.rendermark.app/mcp
 ```
 
-Claude Code can also connect to the same remote MCP URL directly:
+Select **Connect** and complete OAuth. Custom connectors require Claude Pro, Max, Team, or Enterprise; organization owners may need to enable them. Add remote connectors through Settings because Claude Desktop does not load remote URLs from `claude_desktop_config.json`.
+
+### Claude Code Remote MCP
 
 ```bash
 claude mcp add --transport http --scope user rendermark https://mcp.rendermark.app/mcp
 ```
 
-With an API key:
+Run `/mcp` to authenticate.
+
+With an API key instead of OAuth:
 
 ```bash
 read -s RENDERMARK_API_KEY
@@ -92,12 +65,53 @@ claude mcp add --transport http --scope user rendermark https://mcp.rendermark.a
 unset RENDERMARK_API_KEY
 ```
 
+Claude stores the expanded header in its private user configuration. Do not share or commit that file.
+
+## Local MCP
+
+Local MCP requires Node.js and npm.
+
+### Claude Code
+
+```bash
+claude mcp add --transport stdio --scope user rendermark -- npx -y @rendermark/mcp-server@latest
+```
+
+With an API key stored in Claude's private user configuration:
+
+```bash
+claude mcp add --env=RENDERMARK_API_KEY=rm_live_xxx --transport stdio --scope user rendermark -- npx -y @rendermark/mcp-server@latest
+```
+
+### Cursor Or Generic Stdio Client
+
+```json
+{
+  "mcpServers": {
+    "rendermark": {
+      "command": "npx",
+      "args": ["-y", "@rendermark/mcp-server@latest"]
+    }
+  }
+}
+```
+
+Ask the agent to run the `setup_api_key` tool, or add `RENDERMARK_API_KEY` to the private client configuration.
+
 ## CLI
 
 ```bash
 npm install -g @rendermark/mcp-server
+rendermark auth setup
 rendermark export README.md --format pdf --out README.pdf
 rendermark publish README.md --json
 ```
 
 Publishing requires `RENDERMARK_API_KEY` or `~/.rendermark/config.json`.
+
+## Credential Safety
+
+- Prefer OAuth for hosted clients.
+- Use placeholders such as `rm_live_xxx` in documentation and examples.
+- Never print or commit real API keys.
+- Revoke any exposed key at `https://rendermark.app/settings/keys`.
