@@ -195,18 +195,6 @@ rendermark publish README.md --json
 
 Publishing requires `RENDERMARK_API_KEY` or `~/.rendermark/config.json`.
 
-## Repository Policy
-
-This repository should stay limited to public integration files:
-
-- Skills
-- Plugin manifests
-- Marketplace metadata
-- MCP and CLI setup docs
-- Examples that do not contain secrets or private app internals
-
-Do not add RenderMark product source code, database schema, private environment files, customer data, deployment config, or billing internals here.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
