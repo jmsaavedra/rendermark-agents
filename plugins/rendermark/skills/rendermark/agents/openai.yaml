@@ -7,8 +7,9 @@ dependencies:
   tools:
     - type: "mcp"
       value: "rendermark"
-      description: "RenderMark MCP server for Markdown export and publishing"
-      transport: "stdio"
+      description: "RenderMark remote MCP server for Markdown export and publishing"
+      transport: "streamable_http"
+      url: "https://mcp.rendermark.app/mcp"
 
 policy:
   allow_implicit_invocation: true

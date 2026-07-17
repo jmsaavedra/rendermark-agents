@@ -9,7 +9,7 @@ This repository intentionally contains only public agent-facing assets. The Rend
 - `skills/rendermark`: direct-install Agent Skill for Codex and compatible skill runtimes.
 - `plugins/rendermark`: Codex plugin wrapper that bundles the RenderMark skill.
 - `.agents/plugins/marketplace.json`: repo marketplace entry for Codex plugin installation.
-- Setup references for RenderMark MCP, CLI fallback, Claude connectors, Claude Code, Claude Desktop, Cursor, and other MCP clients.
+- Setup references for RenderMark MCP, CLI fallback, ChatGPT, Codex, Claude connectors, Claude Code, Claude Desktop, Cursor, and other MCP clients.
 
 ## Install The Skill In Codex
 
@@ -55,9 +55,9 @@ Then open the plugin directory in Codex:
 
 Install the `RenderMark` plugin from the `RenderMark Agents` marketplace.
 
-## MCP Server Setup
+## Local MCP Server Setup
 
-The skill prefers the RenderMark MCP server when available. Configure MCP with:
+The skill prefers the RenderMark MCP server when available. For local MCP clients that use stdio, configure:
 
 ```json
 {
@@ -85,16 +85,53 @@ With an API key:
 claude mcp add --env=RENDERMARK_API_KEY=rm_live_xxx --transport stdio --scope user rendermark -- npx -y @rendermark/mcp-server@latest
 ```
 
-## Claude Remote Connector
+## Remote MCP Endpoint
 
-Claude custom connectors use remote MCP servers. Add the RenderMark connector in Claude with:
+For clients that support remote MCP over Streamable HTTP, use:
+
+```text
+https://mcp.rendermark.app/mcp
+```
+
+The endpoint supports OAuth metadata and RenderMark API keys. Keep API keys out of repository files.
+
+Codex CLI:
+
+```bash
+codex mcp add rendermark --url https://mcp.rendermark.app/mcp
+codex mcp login rendermark --scopes mcp:tools
+```
+
+Codex CLI with an API key:
+
+```bash
+read -s RENDERMARK_API_KEY
+export RENDERMARK_API_KEY
+codex mcp add rendermark --url https://mcp.rendermark.app/mcp --bearer-token-env-var RENDERMARK_API_KEY
+```
+
+ChatGPT desktop / Codex IDE:
+
+```text
+Name: RenderMark
+Transport: Streamable HTTP
+URL: https://mcp.rendermark.app/mcp
+```
+
+ChatGPT web custom MCP app:
+
+```text
+Name: RenderMark
+URL: https://mcp.rendermark.app/mcp
+OAuth scope: mcp:tools
+```
+
+Claude custom connector:
 
 ```text
 Name: RenderMark
 URL: https://mcp.rendermark.app/mcp
 ```
-
-The URL must point to a live, public remote MCP deployment because Claude connects to it from Anthropic's cloud, not from the user's local machine. Claude's custom connector UI is OAuth-oriented; for API-key-only auth, use Claude Code headers or make the remote connector handle RenderMark API-key registration without storing keys in this repository.
 
 Claude Code can also connect to the same remote MCP URL directly:
 
