@@ -9,7 +9,7 @@ This repository intentionally contains only public agent-facing assets. The Rend
 - `skills/rendermark`: direct-install Agent Skill for Codex and compatible skill runtimes.
 - `plugins/rendermark`: Codex plugin wrapper that bundles the RenderMark skill.
 - `.agents/plugins/marketplace.json`: repo marketplace entry for Codex plugin installation.
-- Setup references for RenderMark MCP, CLI fallback, Claude Code, Claude Desktop, Cursor, and other MCP clients.
+- Setup references for RenderMark MCP, CLI fallback, Claude connectors, Claude Code, Claude Desktop, Cursor, and other MCP clients.
 
 ## Install The Skill In Codex
 
@@ -82,7 +82,32 @@ claude mcp add --transport stdio --scope user rendermark -- npx -y @rendermark/m
 With an API key:
 
 ```bash
-claude mcp add --env RENDERMARK_API_KEY=rm_live_xxx --transport stdio --scope user rendermark -- npx -y @rendermark/mcp-server@latest
+claude mcp add --env=RENDERMARK_API_KEY=rm_live_xxx --transport stdio --scope user rendermark -- npx -y @rendermark/mcp-server@latest
+```
+
+## Claude Remote Connector
+
+Claude custom connectors use remote MCP servers. Add the RenderMark connector in Claude with:
+
+```text
+Name: RenderMark
+URL: https://mcp.rendermark.app/mcp
+```
+
+The URL must point to a live, public remote MCP deployment because Claude connects to it from Anthropic's cloud, not from the user's local machine. Claude's custom connector UI is OAuth-oriented; for API-key-only auth, use Claude Code headers or make the remote connector handle RenderMark API-key registration without storing keys in this repository.
+
+Claude Code can also connect to the same remote MCP URL directly:
+
+```bash
+claude mcp add --transport http --scope user rendermark https://mcp.rendermark.app/mcp
+```
+
+With an API key:
+
+```bash
+read -s RENDERMARK_API_KEY
+claude mcp add --transport http --scope user rendermark https://mcp.rendermark.app/mcp --header="Authorization: Bearer $RENDERMARK_API_KEY"
+unset RENDERMARK_API_KEY
 ```
 
 ## CLI Fallback
