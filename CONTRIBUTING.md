@@ -23,6 +23,23 @@ Do not contribute private RenderMark app internals, database schema, customer da
 
 ## Validation
 
+Install the one validation dependency and run the repository-owned checks:
+
+```bash
+python3 -m pip install PyYAML==6.0.2
+python3 scripts/validate_integrations.py
+```
+
+Add `--online` to verify the production MCP endpoint and OAuth discovery metadata:
+
+```bash
+python3 scripts/validate_integrations.py --online
+```
+
+GitHub Actions runs the online validation for every pull request and every push to `main`.
+
+The Codex authoring helpers provide additional schema checks when available.
+
 Validate the RenderMark skill:
 
 ```bash
@@ -35,7 +52,7 @@ Validate the plugin:
 python3 /path/to/plugin-creator/scripts/validate_plugin.py plugins/rendermark
 ```
 
-If you do not have the Codex helper scripts locally, explain what manual checks you performed.
+The standalone skill at `skills/rendermark` and the plugin-bundled copy at `plugins/rendermark/skills/rendermark` must remain identical.
 
 ## Pull Request Expectations
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add automated validation for skills, plugin metadata, credential safety, and hosted MCP/OAuth discovery.
+- Add verifiable status, package, license, protocol, skill, and client compatibility badges.
+- Link setup guidance to current provider documentation.
+
 ## 0.1.2
 
 - Clarify the recommended installation path for Codex, ChatGPT, Claude, Cursor, and generic MCP clients.

@@ -1,5 +1,15 @@
 # RenderMark Agents
 
+[![Validation](https://github.com/jmsaavedra/rendermark-agents/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/jmsaavedra/rendermark-agents/actions/workflows/validate.yml)
+[![npm version](https://img.shields.io/npm/v/%40rendermark%2Fmcp-server)](https://www.npmjs.com/package/@rendermark/mcp-server)
+[![License: MIT](https://img.shields.io/github/license/jmsaavedra/rendermark-agents)](LICENSE)
+[![MCP: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable_HTTP-4B5563)](https://modelcontextprotocol.io/specification/latest)
+[![Agent Skill: open standard](https://img.shields.io/badge/Agent_Skill-open_standard-0A7C66)](skills/rendermark)
+
+[![ChatGPT and Codex compatible](https://img.shields.io/badge/ChatGPT_%2B_Codex-compatible-111827)](#codex-and-chatgpt-desktop)
+[![Claude compatible](https://img.shields.io/badge/Claude-compatible-D97757)](#claude-and-claude-desktop)
+[![Cursor compatible](https://img.shields.io/badge/Cursor-compatible-111827)](#cursor)
+
 Public installation and operating guide for using [RenderMark](https://rendermark.app) with AI agents.
 
 RenderMark turns Markdown into polished documents and hosted pages. Agents can render, validate, publish, share, update, and sync documents through a hosted MCP server. The local MCP server adds filesystem exports, images, batch output, visual diffs, and Google Docs publishing. A smaller CLI provides PDF/DOCX/HTML export and hosted publishing when MCP is unavailable.
@@ -293,6 +303,8 @@ Invoke it explicitly with `$rendermark`. The skill follows the open [Agent Skill
 
 ## Verify
 
+Every push and pull request runs the public [integration validation workflow](https://github.com/jmsaavedra/rendermark-agents/actions/workflows/validate.yml). It checks the standalone and plugin-bundled skills, plugin and marketplace wiring, credential placeholders, and the live hosted MCP/OAuth discovery contract.
+
 The hosted endpoint should answer an unauthenticated request with `401 Unauthorized`, a `WWW-Authenticate` header, and OAuth metadata. That response means the server is live and requesting authentication.
 
 ```bash
@@ -341,6 +353,10 @@ This public repository contains integration assets only. The RenderMark applicat
 - [RenderMark MCP guide](https://rendermark.app/docs/mcp)
 - [RenderMark API keys](https://rendermark.app/settings/keys)
 - [`@rendermark/mcp-server`](https://www.npmjs.com/package/@rendermark/mcp-server)
+- [OpenAI MCP documentation](https://learn.chatgpt.com/docs/extend/mcp)
+- [Anthropic custom connector documentation](https://support.anthropic.com/en/articles/11175166-about-custom-integrations-using-remote-mcp)
+- [Claude Code MCP documentation](https://docs.anthropic.com/en/docs/claude-code/mcp)
+- [Cursor MCP documentation](https://docs.cursor.com/context/model-context-protocol)
 - [MCP specification](https://modelcontextprotocol.io/specification/latest)
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Support](SUPPORT.md)
