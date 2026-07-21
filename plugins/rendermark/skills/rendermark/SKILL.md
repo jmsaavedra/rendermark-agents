@@ -1,6 +1,6 @@
 ---
 name: rendermark
-description: Set up and use RenderMark to render, validate, export, publish, preview, sync, manage, or share Markdown. Use for configuring or troubleshooting RenderMark MCP or CLI connections; creating hosted documents or previews; exporting Markdown to PDF, DOCX, HTML, image, or Google Docs; comparing versions; syncing GitHub Markdown; or reading, listing, updating, sharing, or deleting RenderMark documents. Do not use for plain Markdown editing when no RenderMark output or document operation is requested.
+description: Use RenderMark to render, validate, export, publish, preview, sync, manage, or share Markdown, and to configure or troubleshoot RenderMark MCP or CLI. Do not use for plain Markdown editing.
 ---
 
 # RenderMark

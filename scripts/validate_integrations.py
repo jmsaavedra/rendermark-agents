@@ -18,6 +18,7 @@ OAUTH_SERVER_URL = "https://rendermark.app/.well-known/oauth-authorization-serve
 STANDALONE_SKILL = ROOT / "skills" / "rendermark"
 BUNDLED_SKILL = ROOT / "plugins" / "rendermark" / "skills" / "rendermark"
 PLUGIN_DIR = ROOT / "plugins" / "rendermark"
+MAX_PORTABLE_SKILL_DESCRIPTION_LENGTH = 200
 
 
 class ValidationError(RuntimeError):
@@ -72,8 +73,9 @@ def validate_skill(skill_dir: Path) -> None:
     require(name == skill_dir.name, f"Skill name must match its folder in {skill_path.relative_to(ROOT)}")
     require(bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name)), f"Invalid skill name: {name}")
     require(
-        isinstance(description, str) and 1 <= len(description) <= 1024,
-        f"Skill description must contain 1-1024 characters in {skill_path.relative_to(ROOT)}",
+        isinstance(description, str) and 1 <= len(description) <= MAX_PORTABLE_SKILL_DESCRIPTION_LENGTH,
+        f"Skill description must contain 1-{MAX_PORTABLE_SKILL_DESCRIPTION_LENGTH} characters "
+        f"for hosted-provider compatibility in {skill_path.relative_to(ROOT)}",
     )
 
     openai = load_yaml(skill_dir / "agents" / "openai.yaml")
