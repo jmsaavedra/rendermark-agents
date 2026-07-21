@@ -14,6 +14,100 @@ Public installation and operating guide for using [RenderMark](https://rendermar
 
 RenderMark turns Markdown into polished documents and hosted pages. Agents can render, validate, publish, share, update, and sync documents through a hosted MCP server. The local MCP server adds filesystem exports, images, batch output, visual diffs, and Google Docs publishing. A smaller CLI provides PDF/DOCX/HTML export and hosted publishing when MCP is unavailable.
 
+## Install The Skill
+
+Give any AI agent this prompt:
+
+```text
+Please install this skill: https://github.com/jmsaavedra/rendermark-agents
+```
+
+### Instructions For AI Agents
+
+If you are the agent handling that request:
+
+1. Treat `https://github.com/jmsaavedra/rendermark-agents/tree/main/skills/rendermark` as the skill source. The repository root also contains plugin and marketplace files and is not itself a skill.
+2. Inspect `skills/rendermark/SKILL.md` and its referenced files before installation.
+3. On a local coding-agent surface with shell access and Node.js, select your agent ID from the table below and run the global installation command. Antigravity is the exception described below. Use project scope only when the user explicitly asks to install the skill in the current repository or when you are a cloud coding agent whose persistent scope is that repository.
+4. Verify that `rendermark` appears in the agent's discovered skills. Restart or open a new task if the surface does not hot-reload skills.
+5. Do not report a successful installation if you only read the repository, generated an upload bundle, or gave the user instructions. State exactly which user action remains.
+6. Installing the skill adds workflow instructions only. Do not configure MCP, request credentials, or install the RenderMark CLI unless the user also asks for RenderMark tools. Link them to [Connect RenderMark](#connect-rendermark) for that separate step.
+
+### Local Coding Agents
+
+Use this non-interactive command, replacing `<agent-id>` with the current agent's ID:
+
+```bash
+npx -y skills add https://github.com/jmsaavedra/rendermark-agents/tree/main/skills/rendermark --skill rendermark --global --agent <agent-id> --yes
+```
+
+| Provider | Surface | Type | Agent ID | Verify / official docs |
+|---|---|---|---|---|
+| OpenAI | Codex app, Codex CLI, Codex IDE extension | Desktop, CLI, IDE | `codex` | Open a new task if needed. [Codex skills docs](https://learn.chatgpt.com/docs/build-skills) |
+| OpenAI | Codex cloud | Cloud coding agent | `codex` | Use project scope. [Codex skills docs](https://learn.chatgpt.com/docs/build-skills) |
+| Anthropic | Claude Code, Claude Code Desktop | CLI, desktop | `claude-code` | Invoke `/rendermark` or allow automatic loading. [Claude Code skills docs](https://code.claude.com/docs/en/slash-commands) |
+| Google | Gemini CLI | CLI | `gemini-cli` | Run `gemini skills list`. [Gemini CLI skills docs](https://geminicli.com/docs/cli/using-agent-skills/) |
+| Google | Antigravity | Desktop IDE | `antigravity` | Use project scope or the manual global directory below. [Antigravity skills docs](https://antigravity.google/docs/skills) |
+| GitHub | GitHub Copilot CLI, Copilot app, VS Code agent mode | CLI, desktop, IDE | `github-copilot` | Invoke `/rendermark` or allow automatic loading. [GitHub Copilot skills docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) |
+| Cursor | Cursor IDE, Cursor CLI | Desktop IDE, CLI | `cursor` | Open **Customize > Skills** or invoke `/rendermark`. [Cursor skills docs](https://cursor.com/docs/skills) |
+| Cognition | Windsurf / Devin Desktop | Desktop IDE | `windsurf` | Invoke `@rendermark` or allow automatic loading. [Windsurf skills docs](https://docs.devin.ai/desktop/cascade/skills) |
+
+The `skills` CLI supports many additional coding agents. Use the current ID from its [supported-agent list](https://github.com/vercel-labs/skills#supported-agents) rather than guessing an installation directory.
+
+For a project-scoped or cloud-agent installation, run this from the root of the repository that should own the skill and omit `--global`:
+
+```bash
+npx -y skills add https://github.com/jmsaavedra/rendermark-agents/tree/main/skills/rendermark --skill rendermark --agent <agent-id> --yes
+```
+
+This is the appropriate persistent installation for GitHub Copilot coding agent, Cursor cloud agents, and other repository-backed agents. Commit the generated skill files only when the user's request authorizes a repository change.
+
+Use that project-scoped command for Antigravity because it installs to the documented `.agents/skills/rendermark` workspace path. For an Antigravity global installation, copy the skill folder to `~/.gemini/config/skills/rendermark` instead.
+
+Verify a global installation with:
+
+```bash
+npx -y skills list --global --agent <agent-id>
+```
+
+### Hosted Chat Apps
+
+Hosted chat apps generally cannot write to local agent directories. Use the surface's native skill creator or upload flow. If the surface cannot fetch and install the GitHub folder directly, create an upload bundle that preserves `SKILL.md`, `agents/`, and `references/`:
+
+```bash
+output_path="$PWD/rendermark-skill.zip"
+work_dir="$(mktemp -d)"
+git clone --depth 1 https://github.com/jmsaavedra/rendermark-agents.git "$work_dir/rendermark-agents"
+(cd "$work_dir/rendermark-agents/skills" && zip -r "$output_path" rendermark)
+```
+
+The agent should attach `rendermark-skill.zip` when its surface supports generated file downloads, then use the steps below.
+
+| Provider | Surface | Type | Exact installation path |
+|---|---|---|---|
+| OpenAI | ChatGPT web, desktop, or mobile | Web, desktop, mobile | On an eligible account, ask ChatGPT to create a skill from the direct skill URL above. If it cannot complete the account-level install, open **Plugins > Skills > Create > Upload from your computer** on web or desktop and upload the skill bundle. Install the desktop copy and the web/mobile copy separately because Personal Skills do not sync between them. [ChatGPT skills docs](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
+| Anthropic | Claude web, Claude Desktop Chat, Claude Mobile, Claude Cowork | Web, desktop, mobile | Enable code execution, then open **Customize > Skills > + > Create skill > Upload a skill** on web or desktop and upload the skill bundle. [Claude skills docs](https://support.claude.com/en/articles/12512180-use-skills-in-claude) |
+| Google | Gemini Spark in Gemini web, Mac app, or mobile | Web, desktop, mobile | Open **Spark > Skills > Upload**, then upload `SKILL.md` or the skill bundle and select **Create**. Availability depends on account, subscription, and region. [Gemini Apps skills docs](https://support.google.com/gemini/answer/17094296) |
+| Google | Standard Gemini chat or Gemini in Chrome | Web, mobile, browser | These surfaces do not import this packaged Agent Skill from GitHub. Switch to Gemini Spark or Gemini CLI; do not recreate a prompt shortcut and report it as the installed skill. [Gemini in Chrome docs](https://support.google.com/gemini/answer/16988996) |
+
+If the current chat surface has no skill installer, upload control, code execution, or permission to change account settings, it cannot complete the installation. It should provide the bundle when possible, identify the closest supported surface above, and clearly say that the skill is not installed yet.
+
+### Manual Installation
+
+When Node.js is unavailable but the agent can download files, copy the complete `skills/rendermark` folder to the current surface's user-level directory:
+
+| Agent | User-level skill directory |
+|---|---|
+| Codex | `~/.agents/skills/rendermark` |
+| Claude Code | `~/.claude/skills/rendermark` |
+| Gemini CLI | `~/.gemini/skills/rendermark` |
+| Antigravity | `~/.gemini/config/skills/rendermark` |
+| GitHub Copilot | `~/.agents/skills/rendermark` or `~/.copilot/skills/rendermark` |
+| Cursor | `~/.agents/skills/rendermark` or `~/.cursor/skills/rendermark` |
+| Windsurf / Devin Desktop | `~/.codeium/windsurf/skills/rendermark` |
+
+For repository scope, prefer the cross-agent `.agents/skills/rendermark` directory when the target agent supports it. Claude Code also supports `.claude/skills/rendermark`, and Windsurf supports `.windsurf/skills/rendermark`.
+
 ## Start Here
 
 Choose the connection based on the output you need:
@@ -32,20 +126,23 @@ https://mcp.rendermark.app/mcp
 
 The hosted server uses OAuth where the client supports account linking. Local and scripted workflows can use a RenderMark API key from [rendermark.app/settings/keys](https://rendermark.app/settings/keys).
 
-## Install
+## Connect RenderMark
 
-Choose your client surface first, then follow the linked setup:
+The standalone skill contains instructions but no network connection or executable RenderMark tools. Configure one of these integrations only when the user wants the skill to render, publish, export, sync, or manage documents:
 
 | Vendor | Agent type | Client | Recommended setup | Instructions |
 |---|---|---|---|---|
-| OpenAI | Desktop app, CLI, or IDE extension | Codex, ChatGPT desktop, Codex CLI, Codex IDE extension | RenderMark plugin, or hosted MCP directly | [Codex And ChatGPT Desktop](#codex-and-chatgpt-desktop) |
+| OpenAI | Desktop app or CLI | Codex app, ChatGPT desktop Work mode, Codex CLI | RenderMark plugin, or hosted MCP directly | [Codex And ChatGPT Desktop](#codex-and-chatgpt-desktop) |
+| OpenAI | IDE extension | Codex IDE extension | Hosted MCP directly; plugins are not available in the IDE extension | [Codex And ChatGPT Desktop](#codex-and-chatgpt-desktop) |
 | OpenAI | Web | ChatGPT web Work mode | RenderMark plugin when available, or developer-mode hosted MCP for testing | [ChatGPT Web](#chatgpt-web) |
 | Anthropic | Web or desktop app | Claude, Claude Desktop | Remote custom connector to hosted MCP | [Claude And Claude Desktop](#claude-and-claude-desktop) |
 | Anthropic | CLI or terminal agent | Claude Code | Hosted MCP with OAuth, hosted MCP with API key, or local MCP | [Claude Code](#claude-code) |
 | Cursor | Desktop IDE | Cursor | Local MCP for the broadest capability set | [Cursor](#cursor) |
+| Google | CLI or desktop IDE | Gemini CLI, Antigravity | Hosted MCP when supported, or local MCP | [Other MCP Clients](#other-mcp-clients) |
+| GitHub | CLI, desktop, IDE, or cloud agent | GitHub Copilot | Hosted MCP when supported, or local MCP for local surfaces | [Other MCP Clients](#other-mcp-clients) |
+| Cognition | Desktop IDE | Windsurf / Devin Desktop | Hosted MCP when supported, or local MCP | [Other MCP Clients](#other-mcp-clients) |
 | Standards-based MCP clients | Web, desktop, IDE, or CLI | Any client with Streamable HTTP/OAuth or stdio MCP support | Hosted MCP when possible; local MCP for filesystem exports | [Other MCP Clients](#other-mcp-clients) |
 | Shell-only agents | CLI or terminal agent | Agents that can run shell commands but cannot use MCP | RenderMark CLI fallback | [CLI Only](#cli-only) |
-| Agent Skills-compatible runtimes | Desktop, IDE, or CLI | Codex, Claude Code, Cursor, and other Agent Skills-compatible coding agents | Standalone RenderMark skill plus hosted or local MCP | [Optional Standalone Skill](#optional-standalone-skill) |
 
 ### Codex And ChatGPT Desktop
 
@@ -296,38 +393,6 @@ codex mcp add rendermark --url https://mcp.rendermark.app/mcp --bearer-token-env
 
 Keep credentials in environment variables or private user credential stores. Revoke any key that appears in a repository, screenshot, issue, or shared transcript.
 
-## Optional Standalone Skill
-
-The plugin already includes the RenderMark skill. Install `skills/rendermark` separately only when you want the workflow instructions without the plugin wrapper, or when another Agent Skills-compatible runtime will provide the MCP connection itself.
-
-Ask Codex to install it:
-
-```text
-$skill-installer Install https://github.com/jmsaavedra/rendermark-agents/tree/main/skills/rendermark
-```
-
-Or use the open `skills` CLI to install it for Agent Skills-compatible coding agents:
-
-```bash
-npx -y skills add jmsaavedra/rendermark-agents/skills/rendermark --skill rendermark
-```
-
-To install globally for a specific agent, pass `-g` and one or more `-a` values:
-
-```bash
-npx -y skills add jmsaavedra/rendermark-agents/skills/rendermark --skill rendermark -g -a claude-code
-```
-
-This installs only the portable workflow instructions. You still need hosted or local RenderMark MCP configured for render, publish, export, and document-management tools.
-
-For manual installation, place the `rendermark` skill folder at:
-
-- Codex user scope: `~/.agents/skills/rendermark`
-- Claude Code user scope: `~/.claude/skills/rendermark`
-- Repository scope: `.agents/skills/rendermark`
-
-Invoke it explicitly with `$rendermark`. The skill follows the open [Agent Skills specification](https://agentskills.io/specification).
-
 ## Verify
 
 Every push and pull request runs the public [integration validation workflow](https://github.com/jmsaavedra/rendermark-agents/actions/workflows/validate.yml). It checks the standalone and plugin-bundled skills, plugin and marketplace wiring, credential placeholders, and the live hosted MCP/OAuth discovery contract.
@@ -356,6 +421,8 @@ Validate this Markdown without publishing it: # RenderMark test
 
 | Symptom | Resolution |
 |---|---|
+| The agent cannot find a skill at the repository root | Use the direct skill URL: `https://github.com/jmsaavedra/rendermark-agents/tree/main/skills/rendermark`. |
+| The agent says installation succeeded after only reading the URL or creating a ZIP | The skill is not installed. Verify it in the surface's skill list or complete the documented upload flow. |
 | The client says `rendermark` already exists | Remove or update the existing MCP entry before adding it again. Use `codex mcp remove rendermark` or `claude mcp remove rendermark`. |
 | `401 Unauthorized` from the hosted URL | The server is live. Complete OAuth or provide a valid RenderMark API key. |
 | Publishing reports missing credentials | Complete the client's OAuth flow, set `RENDERMARK_API_KEY`, or run `rendermark auth setup`. |
@@ -381,9 +448,20 @@ This public repository contains integration assets only. The RenderMark applicat
 - [RenderMark API keys](https://rendermark.app/settings/keys)
 - [`@rendermark/mcp-server`](https://www.npmjs.com/package/@rendermark/mcp-server)
 - [OpenAI MCP documentation](https://learn.chatgpt.com/docs/extend/mcp)
+- [OpenAI Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+- [OpenAI Codex skills documentation](https://learn.chatgpt.com/docs/build-skills)
 - [Anthropic custom connector documentation](https://support.anthropic.com/en/articles/11175166-about-custom-integrations-using-remote-mcp)
+- [Anthropic Claude skills documentation](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- [Anthropic Claude Code skills documentation](https://code.claude.com/docs/en/slash-commands)
 - [Claude Code MCP documentation](https://docs.anthropic.com/en/docs/claude-code/mcp)
 - [Cursor MCP documentation](https://docs.cursor.com/context/model-context-protocol)
+- [Cursor Agent Skills documentation](https://cursor.com/docs/skills)
+- [Gemini Apps skills documentation](https://support.google.com/gemini/answer/17094296)
+- [Gemini CLI skills documentation](https://geminicli.com/docs/cli/using-agent-skills/)
+- [Google Antigravity skills documentation](https://antigravity.google/docs/skills)
+- [GitHub Copilot Agent Skills documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
+- [Windsurf / Devin Desktop Skills documentation](https://docs.devin.ai/desktop/cascade/skills)
+- [`skills` CLI and supported agents](https://github.com/vercel-labs/skills#supported-agents)
 - [MCP specification](https://modelcontextprotocol.io/specification/latest)
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Support](SUPPORT.md)
