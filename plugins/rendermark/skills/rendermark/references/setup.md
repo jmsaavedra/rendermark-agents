@@ -1,14 +1,23 @@
 # RenderMark Setup Reference
 
-Use this reference only when the user asks to configure or troubleshoot RenderMark, or when the requested RenderMark tools are unavailable. Installing the `rendermark` skill does not install MCP or CLI tools. If the user's request is only to install the skill, do not perform the steps below.
+Use this reference when the user asks to configure, connect, fully install, or troubleshoot RenderMark, or when requested RenderMark tools are unavailable. Installing the `rendermark` skill does not install MCP or CLI tools. If the user's request is only to install the standalone skill, do not perform the steps below.
+
+Route by intent:
+
+- "Install this skill" means standalone skill only.
+- "Install RenderMark for Codex/ChatGPT Desktop," "fully install RenderMark," or easiest hosted use on a supported OpenAI desktop surface means the OpenAI plugin wrapper.
+- "Connect RenderMark," "MCP only," plugin unavailable, or Codex IDE extension target means direct hosted MCP.
+- Local PDF, DOCX, HTML, image, batch export, visual diff, or Google Docs work means local MCP. Use the CLI only when MCP is unavailable.
+
+For other providers, a full installation includes the standalone skill when supported, the recommended hosted MCP connection, completed authentication, and discoverable RenderMark tools.
 
 ## Setup Workflow
 
-1. Inspect the client's available tools and existing MCP configuration. Do not add a duplicate `rendermark` entry when one already works.
+1. Inspect the client's available tools and existing MCP configuration. On Codex, run `codex mcp list` before plugin or direct MCP setup. Do not add a duplicate `rendermark` entry when one already works.
 2. Choose hosted MCP for hosted links, previews, validation, sync, and document management. Choose local MCP for PDF, DOCX, HTML files, images, batch export, visual diffs, or Google Docs. Use the CLI only when MCP is unavailable and the user needs PDF/DOCX/HTML export or hosted publishing.
 3. Prefer OAuth for hosted MCP. Use a RenderMark API key only for local MCP, CLI, scripts, or clients that cannot complete OAuth.
 4. Make configuration changes only on a surface where the user has authorized them. For inaccessible account or organization settings, give the exact remaining UI step and do not claim setup is complete.
-5. Verify the connection and tool discovery before reporting success.
+5. Verify the connection and tool discovery before reporting success. Adding a marketplace source or writing a configuration entry is not sufficient.
 
 ## Hosted MCP
 
@@ -23,20 +32,31 @@ OAuth scope: mcp:tools
 The plugin includes both this skill and the hosted MCP connection:
 
 ```bash
+codex mcp list
+```
+
+If a working, OAuth-authenticated `rendermark` entry already exists, do not add another direct MCP entry. If the user specifically wants the plugin wrapper, explain that it may duplicate the direct entry unless the client deduplicates it, then ask whether to keep the direct entry or switch to plugin-managed setup. Never remove a working entry without confirmation.
+
+```bash
 codex plugin marketplace add jmsaavedra/rendermark-agents
 ```
 
-Open `/plugins`, select **RenderMark Agents**, install **RenderMark**, complete OAuth, and start a new task. Plugins are not available in the Codex IDE extension or mobile.
+The command only adds the marketplace source; it does not install the plugin. Open `/plugins`, select **RenderMark Agents**, install **RenderMark**, complete OAuth, and start a new task. Confirm that RenderMark tools are discoverable in the new task. Plugins are not available in the Codex IDE extension or mobile.
+
+Do not report a full Codex/ChatGPT Desktop installation until the plugin wrapper is installed, OAuth is complete, a new task has started, and RenderMark tools are discoverable. If the agent cannot complete a UI, OAuth, or new-task step, state exactly what remains for the user.
 
 ### Codex Direct MCP
 
 Use direct MCP when the plugin is unavailable or the user wants only the connection:
 
 ```bash
+codex mcp list
 codex mcp add rendermark --url https://mcp.rendermark.app/mcp
 codex mcp login rendermark --scopes mcp:tools
 codex mcp list
 ```
+
+Run `codex mcp add` only if the preflight list shows no working `rendermark` entry. After authentication, start a new task if required and verify that RenderMark tools are discoverable.
 
 With an API key instead of OAuth:
 

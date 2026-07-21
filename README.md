@@ -14,24 +14,55 @@ Public installation and operating guide for using [RenderMark](https://rendermar
 
 RenderMark turns Markdown into polished documents and hosted pages. Agents can render, validate, publish, share, update, and sync documents through a hosted MCP server. The local MCP server adds filesystem exports, images, batch output, visual diffs, and Google Docs publishing. A smaller CLI provides PDF/DOCX/HTML export and hosted publishing when MCP is unavailable.
 
-## Install The Skill
+## Choose What To Install
 
-Give any AI agent this prompt:
+Use this prompt when you want a usable RenderMark integration, not just the standalone skill instructions:
 
 ```text
-Please install this skill: https://github.com/jmsaavedra/rendermark-agents
+Please read the README, then fully install RenderMark for this agent using the documented setup for this surface. Do not clone the repository into my current project:
+https://github.com/jmsaavedra/rendermark-agents
 ```
+
+Use this narrower prompt only when you want the standalone skill without RenderMark tools:
+
+```text
+Please install only the standalone RenderMark skill from:
+https://github.com/jmsaavedra/rendermark-agents
+```
+
+Agents must route the request by the user's intent:
+
+| User intent | Install | Result |
+|---|---|---|
+| "Install this skill" or "install the standalone skill" | Standalone skill only | RenderMark workflow instructions, with no MCP connection or CLI |
+| "Install RenderMark for Codex/ChatGPT Desktop," "fully install RenderMark," or easiest hosted RenderMark use on a supported OpenAI desktop surface | OpenAI plugin wrapper | Standalone skill plus the hosted RenderMark MCP connection |
+| "Connect RenderMark," "MCP only," plugin unavailable, or Codex IDE extension target | Direct hosted MCP | Hosted RenderMark tools without the plugin wrapper |
+| Local PDF, DOCX, HTML, image, batch export, visual diff, or Google Docs workflow | Local MCP; use the CLI only when MCP is unavailable | Local files or a Google Docs URL |
+
+On other agent providers, "fully install RenderMark" means installing the standalone skill when that surface supports skills, connecting the recommended hosted MCP integration, completing authentication, and verifying that RenderMark tools are discoverable. Do not add the local MCP server or CLI unless the requested workflow needs local output.
+
+### What Counts As Installed
+
+- **Standalone skill installed:** `rendermark` appears in the surface's discovered skills after any required restart or new task.
+- **Direct hosted MCP installed:** the `rendermark` server is enabled and authenticated, and RenderMark tools are discoverable.
+- **Local MCP installed:** the local server starts successfully and RenderMark tools are discoverable.
+- **Fully installed in Codex or ChatGPT Desktop:** the RenderMark plugin wrapper is installed, RenderMark OAuth is complete, a new task has been started, and RenderMark tools are discoverable.
+
+Downloading the repository, generating an upload bundle, adding a marketplace source, writing an MCP configuration entry, or giving the user instructions is not by itself a completed installation. An agent must verify the applicable state above or clearly state which user action remains.
+
+## Install The Standalone Skill
 
 ### Instructions For AI Agents
 
 If you are the agent handling that request:
 
-1. Treat `https://github.com/jmsaavedra/rendermark-agents/tree/main/skills/rendermark` as the skill source. The repository root also contains plugin and marketplace files and is not itself a skill.
-2. Inspect `skills/rendermark/SKILL.md` and its referenced files before installation.
-3. On a local coding-agent surface with shell access and Node.js, select your agent ID from the table below and run the global installation command. Antigravity is the exception described below. Use project scope only when the user explicitly asks to install the skill in the current repository or when you are a cloud coding agent whose persistent scope is that repository.
-4. Verify that `rendermark` appears in the agent's discovered skills. Restart or open a new task if the surface does not hot-reload skills.
-5. Do not report a successful installation if you only read the repository, generated an upload bundle, or gave the user instructions. State exactly which user action remains.
-6. Installing the skill adds workflow instructions only. Do not configure MCP, request credentials, or install the RenderMark CLI unless the user also asks for RenderMark tools. Link them to [Connect RenderMark](#connect-rendermark) for that separate step.
+1. First apply the intent routing in [Choose What To Install](#choose-what-to-install). Continue here only for a standalone-skill request or as the skill portion of a full setup on a non-OpenAI provider.
+2. Treat `https://github.com/jmsaavedra/rendermark-agents/tree/main/skills/rendermark` as the skill source. The repository root also contains plugin and marketplace files and is not itself a skill. Do not clone or leave the repository in the user's current project; use a temporary checkout if files must be downloaded.
+3. Inspect `skills/rendermark/SKILL.md` and its referenced files before installation.
+4. On a local coding-agent surface with shell access and Node.js, select your agent ID from the table below and run the global installation command. Antigravity is the exception described below. Use project scope only when the user explicitly asks to install the skill in the current repository or when you are a cloud coding agent whose persistent scope is that repository.
+5. Verify that `rendermark` appears in the agent's discovered skills. Restart or open a new task if the surface does not hot-reload skills.
+6. Do not report a successful installation if you only read the repository, generated an upload bundle, or gave the user instructions. State exactly which user action remains.
+7. A standalone-skill request adds workflow instructions only. Do not configure MCP, request credentials, or install the RenderMark CLI for that request. For a full setup request, continue to [Connect RenderMark](#connect-rendermark).
 
 ### Local Coding Agents
 
@@ -148,24 +179,42 @@ The standalone skill contains instructions but no network connection or executab
 
 The RenderMark plugin is the recommended OpenAI installation. It bundles the agent workflow and hosted MCP connection.
 
+Before plugin or direct MCP setup, inspect the existing configuration:
+
+```bash
+codex mcp list
+```
+
+If `rendermark` already exists, is enabled, has completed OAuth, and exposes RenderMark tools, do not add another direct MCP entry. If the user specifically requested the plugin wrapper or a full Codex/ChatGPT Desktop installation, explain that the plugin also supplies the hosted MCP connection and may duplicate the existing direct entry unless the client deduplicates it. Ask whether to keep the direct entry or switch to plugin-managed setup; do not remove or replace a working entry without confirmation.
+
+To add the RenderMark marketplace source:
+
 ```bash
 codex plugin marketplace add jmsaavedra/rendermark-agents
 ```
 
-Then:
+This command adds the marketplace source. It does **not** install the RenderMark plugin.
+
+To finish the plugin installation:
 
 1. Open `/plugins` in Codex or the ChatGPT desktop app.
 2. Select the **RenderMark Agents** marketplace.
 3. Install **RenderMark** and complete the RenderMark sign-in prompt.
 4. Start a new task so the installed skill and tools are available.
+5. Confirm that RenderMark tools are discoverable in the new task.
+
+Do not report RenderMark as fully installed before all five steps are complete. If the agent cannot operate `/plugins`, OAuth, or the new task, it must identify those as remaining user actions. For Codex and ChatGPT Desktop, "fully installed" means the plugin wrapper is installed, OAuth is complete, a new task has been started, and RenderMark tools are discoverable.
 
 To connect only the hosted MCP server without the plugin:
 
 ```bash
+codex mcp list
 codex mcp add rendermark --url https://mcp.rendermark.app/mcp
 codex mcp login rendermark --scopes mcp:tools
 codex mcp list
 ```
+
+Run `codex mcp add` only when the preflight list confirms that no working `rendermark` entry exists. After login, start a new task if required and confirm that RenderMark tools are discoverable before reporting success.
 
 The ChatGPT desktop app, Codex CLI, and Codex IDE extension share this MCP configuration. You can also add the server in **Settings > MCP servers** using the **Streamable HTTP** transport.
 

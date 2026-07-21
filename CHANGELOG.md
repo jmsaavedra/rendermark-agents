@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Route installation requests among the standalone skill, OpenAI plugin, hosted MCP, and local tools, with explicit completion and duplicate-handling rules.
 - Add automated validation for skills, plugin metadata, credential safety, and hosted MCP/OAuth discovery.
 - Add verifiable status, package, license, protocol, skill, and client compatibility badges.
 - Document skill installation across local, cloud, web, desktop, IDE, and mobile agent surfaces.
