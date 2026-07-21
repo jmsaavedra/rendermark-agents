@@ -293,6 +293,20 @@ Ask Codex to install it:
 $skill-installer Install https://github.com/jmsaavedra/rendermark-agents/tree/main/skills/rendermark
 ```
 
+Or use the open `skills` CLI to install it for Agent Skills-compatible coding agents:
+
+```bash
+npx -y skills add jmsaavedra/rendermark-agents/skills/rendermark --skill rendermark
+```
+
+To install globally for a specific agent, pass `-g` and one or more `-a` values:
+
+```bash
+npx -y skills add jmsaavedra/rendermark-agents/skills/rendermark --skill rendermark -g -a claude-code
+```
+
+This installs only the portable workflow instructions. You still need hosted or local RenderMark MCP configured for render, publish, export, and document-management tools.
+
 For manual installation, place the `rendermark` skill folder at:
 
 - Codex user scope: `~/.agents/skills/rendermark`
