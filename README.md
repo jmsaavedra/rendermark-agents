@@ -34,6 +34,19 @@ The hosted server uses OAuth where the client supports account linking. Local an
 
 ## Install
 
+Choose your client surface first, then follow the linked setup:
+
+| Vendor | Agent type | Client | Recommended setup | Instructions |
+|---|---|---|---|---|
+| OpenAI | Desktop app, CLI, or IDE extension | Codex, ChatGPT desktop, Codex CLI, Codex IDE extension | RenderMark plugin, or hosted MCP directly | [Codex And ChatGPT Desktop](#codex-and-chatgpt-desktop) |
+| OpenAI | Web | ChatGPT web Work mode | RenderMark plugin when available, or developer-mode hosted MCP for testing | [ChatGPT Web](#chatgpt-web) |
+| Anthropic | Web or desktop app | Claude, Claude Desktop | Remote custom connector to hosted MCP | [Claude And Claude Desktop](#claude-and-claude-desktop) |
+| Anthropic | CLI or terminal agent | Claude Code | Hosted MCP with OAuth, hosted MCP with API key, or local MCP | [Claude Code](#claude-code) |
+| Cursor | Desktop IDE | Cursor | Local MCP for the broadest capability set | [Cursor](#cursor) |
+| Standards-based MCP clients | Web, desktop, IDE, or CLI | Any client with Streamable HTTP/OAuth or stdio MCP support | Hosted MCP when possible; local MCP for filesystem exports | [Other MCP Clients](#other-mcp-clients) |
+| Shell-only agents | CLI or terminal agent | Agents that can run shell commands but cannot use MCP | RenderMark CLI fallback | [CLI Only](#cli-only) |
+| Agent Skills-compatible runtimes | Desktop, IDE, or CLI | Codex, Claude Code, Cursor, and other Agent Skills-compatible coding agents | Standalone RenderMark skill plus hosted or local MCP | [Optional Standalone Skill](#optional-standalone-skill) |
+
 ### Codex And ChatGPT Desktop
 
 The RenderMark plugin is the recommended OpenAI installation. It bundles the agent workflow and hosted MCP connection.
