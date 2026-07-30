@@ -14,6 +14,25 @@ Public installation and operating guide for using [RenderMark](https://rendermar
 
 RenderMark turns Markdown into polished documents and hosted pages. Agents can render, validate, publish, share, update, and sync documents through a hosted MCP server. The local MCP server adds filesystem exports, images, batch output, visual diffs, and Google Docs publishing. A smaller CLI provides PDF/DOCX/HTML export and hosted publishing when MCP is unavailable.
 
+> [!IMPORTANT]
+> **Do not clone this repository to install RenderMark, and do not place a copy of it in the user's project.** This repository is the distribution source, not an installable project dependency. First determine the current agent surface, find it in the installation index below, and follow the linked instructions for that surface. If an installation flow explicitly requires downloading files, use the direct skill URL or a temporary directory as documented; a temporary checkout is not the installation.
+
+## Find Your Surface
+
+| Current surface | Follow these instructions |
+|---|---|
+| Codex app, Codex CLI, or ChatGPT desktop Work mode | [Codex And ChatGPT Desktop](#codex-and-chatgpt-desktop) |
+| Codex IDE extension | [Codex And ChatGPT Desktop](#codex-and-chatgpt-desktop) and use the direct hosted MCP instructions |
+| ChatGPT web Work mode | [ChatGPT Web](#chatgpt-web) |
+| Claude or Claude Desktop | [Claude And Claude Desktop](#claude-and-claude-desktop) |
+| Claude Code | [Claude Code](#claude-code) |
+| Cursor | [Cursor](#cursor) |
+| Gemini CLI, Antigravity, GitHub Copilot, Windsurf, Devin Desktop, or another MCP client | [Other MCP Clients](#other-mcp-clients) |
+| A shell-only agent without MCP support | [CLI Only](#cli-only) |
+| A request for only the standalone skill, without RenderMark tools | [Install The Standalone Skill](#install-the-standalone-skill) |
+
+Do not run `git clone` as an installation step. After selecting the surface, use [Choose What To Install](#choose-what-to-install) to distinguish a full RenderMark setup from a standalone-skill-only request.
+
 ## Choose What To Install
 
 Use this prompt when you want a usable RenderMark integration, not just the standalone skill instructions:
