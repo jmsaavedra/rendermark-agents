@@ -1,6 +1,6 @@
 {
   "name": "rendermark",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Render, validate, publish, and manage Markdown documents with RenderMark.",
   "author": {
     "name": "RenderMark",
